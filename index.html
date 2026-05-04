@@ -142,7 +142,7 @@
         }
         #overlay.show { display: block; opacity: 1; }
 
-        /* Main Content Area */
+        /* Main Content Area - Expands when Sidebar is hidden */
         #main-content {
             transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1), width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             width: 100%;
@@ -157,15 +157,14 @@
         header {
             background: linear-gradient(135deg, var(--primary), var(--secondary));
             color: white;
-            padding: 5rem 10% 4rem;
+            padding: 5rem 5% 4rem;
             text-align: center;
             border-bottom: 5px solid var(--accent);
         }
         header h1 { margin: 0 0 1rem 0; font-size: 2.5rem; letter-spacing: 1px; }
         header p { font-size: 1.2rem; opacity: 0.9; max-width: 800px; margin: 0 auto; }
         
-        /* Container updated to dynamically expand to full screen width */
-        .container { max-width: 96%; margin: 40px auto; padding: 0 20px; transition: max-width 0.3s ease; }
+        .container { max-width: 1400px; width: 92%; margin: 40px auto; }
         
         section {
             background: white;
@@ -254,26 +253,32 @@
         }
         .print-btn:hover { background-color: #1d4ed8; transform: scale(1.05); }
 
-        /* Responsive Print & PDF Styling */
+        /* Responsive Print & PDF Styling - Forces Images to Print Perfectly */
         @media print {
             body { background-color: white; font-size: 12pt; color: black; cursor: default; }
             .no-print { display: none !important; }
             #main-content { margin-left: 0 !important; width: 100% !important; }
+            
             .watermark {
                 opacity: 0.08 !important; 
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             section { 
                 box-shadow: none; 
                 border: 1px solid #ddd; 
                 page-break-inside: avoid; 
+                break-inside: avoid;
                 margin-bottom: 20px;
                 padding: 20px;
             }
             img {
-                page-break-inside: avoid; /* Prevents images from getting cut in half across pages */
-                box-shadow: none; /* Removes shadow in print to save ink/look cleaner */
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+                max-width: 100% !important;
+                box-shadow: none !important; 
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             header { 
                 background: white; 
@@ -338,7 +343,7 @@
                 </ul>
             </div>
 
-            <img src="data-processing-cycle.png" alt="Data Processing Cycle Flowchart" class="no-print">
+            <img src="data-processing-cycle.png" alt="Data Processing Cycle Flowchart">
 
             <h3>Where do we use computers?</h3>
             <p>Computers help us everywhere! We use them in Banking, Post Offices, Airlines, Astronomy (studying space), Astrology, Railways, Business, Medical Hospitals, and Education (schools and colleges).</p>
@@ -398,19 +403,19 @@
             <div class="grid-2">
                 <div class="card">
                     <h4>1. Microcomputer (1974)</h4>
-                    <p>This is the smallest computer. We also call it a Personal Computer (PC) because it is meant for one person to use for homework, games, and typing. It is very easy to carry around <span class="odia-text">(ଛୋଟ କମ୍ପୁଟର ନବା ଆଣିବା ସହଜରେ କରିପାରିବା)</span>.</p>
+                    <p>This is the smallest computer available. It uses a single microprocessor as its brain. We usually call it a Personal Computer (PC) because it is made for one person to do personal jobs like making reports and typing documents. <strong>Features:</strong> It uses software and is very easy to carry around <span class="odia-text">(ଛୋଟ କମ୍ପୁଟର ନବା ଆଣିବା ସହଜରେ କରିପାରିବା)</span>.</p>
                 </div>
                 <div class="card">
                     <h4>2. Minicomputer (1968)</h4>
-                    <p>Known as the "elder brother". It is faster and has more storage and RAM than a tiny microcomputer.</p>
+                    <p>People call this the "elder brother" of computers. Compared to a microcomputer, it is much faster. It has a bigger storage capacity and a larger RAM so that many people can use it at the same time.</p>
                 </div>
                 <div class="card">
                     <h4>3. Mainframe Computer (1960)</h4>
-                    <p>Known as the "grandfather". These are giant machines. They are super fast and have huge memory to help large banks and companies process millions of things at once.</p>
+                    <p>This is known as the huge "grandfather" of computers. These machines are extremely fast. They have a massive amount of storage and huge RAM to help big companies process millions of tasks all at the same time.</p>
                 </div>
                 <div class="card">
                     <h4>4. Supercomputer (1980)</h4>
-                    <p>The biggest, fastest, and most powerful computer in the world. The first one was made by Seymour Cray. India's first supercomputer was named <strong>PARAM</strong>. Scientists use these for space research and defense.</p>
+                    <p>This is the fastest and most powerful computer in the world today. The first supercomputer was invented by Seymour Cray (CDC-1604). India’s first supercomputer is named <strong>PARAM</strong>. Scientists use these powerful machines for big jobs like defense and advanced research.</p>
                 </div>
             </div>
             
@@ -659,6 +664,7 @@
         const closeBtn = document.getElementById('close-btn');
         const sidebar = document.getElementById('sidebar');
         const overlay = document.getElementById('overlay');
+        const mainContent = document.getElementById('main-content');
         const navLinks = sidebar.querySelectorAll('a');
 
         function toggleMenu() {
