@@ -314,6 +314,8 @@
     <a href="#networking">8. Networking</a>
     <a href="#security">9. Security</a>
     <a href="#multimedia">10. Multimedia</a>
+    <!-- NEW DCA LINK -->
+    <a href="#dca-basics" id="dca-nav-link" style="margin-top: 15px; background: #fffbeb; border-left: 4px solid #f59e0b;">🔒 11. DCA Exclusive</a>
 </nav>
 
 <!-- Print/PDF Action Button -->
@@ -329,6 +331,7 @@
 
     <div class="container">
         
+        <!-- EXISTING SECTIONS (1-10) REMAIN EXACTLY THE SAME -->
         <section id="definition">
             <h2>1. What is a Computer?</h2>
             <p>A computer is a smart electronic machine. It takes information from you, works on it to solve problems, and then gives you the final answer. It also saves your work so you can look at it later. Because of this, it is often called a <strong>Data Processing Machine</strong>.</p>
@@ -648,6 +651,80 @@
             <img src="multimedia-devices.jpg" alt="Speakers, Sound Cards, and CDs">
         </section>
 
+        <!-- ========================================== -->
+        <!-- NEW SECTION 11: DCA EXCLUSIVE CONTENT      -->
+        <!-- ========================================== -->
+        <section id="dca-basics" style="position: relative;">
+            <h2>11. DCA Exclusive: Advanced Basics</h2>
+
+            <!-- Lock Screen Overlay for this section -->
+            <div id="dca-lock-screen" style="text-align: center; padding: 50px 20px; background: var(--light); border-radius: 10px; border: 1px solid var(--border);">
+                <div style="font-size: 4rem; margin-bottom: 10px;">🔒</div>
+                <h3 style="color: var(--primary); margin-top: 0; font-size: 1.8rem;">DCA Module Locked</h3>
+                <p style="color: var(--dark); font-size: 1.1rem; margin-bottom: 20px;">Please enter the DCA password to access Generations, Booting, and PC vs Mobile concepts.</p>
+                
+                <input type="password" id="dcaPass" placeholder="Enter Password" style="padding: 12px; font-size: 1.2rem; border: 2px solid var(--border); border-radius: 8px; width: 100%; max-width: 250px; text-align: center; outline: none; margin-bottom: 20px;">
+                <br>
+                
+                <button onclick="checkDcaPassword()" style="background-color: var(--accent); color: white; border: none; padding: 12px 40px; font-size: 1.1rem; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 6px rgba(0,0,0,0.1); transition: background 0.2s;">
+                    Unlock 🔓
+                </button>
+                
+                <p id="dca-wrong-pass" style="color: #dc2626; font-weight: bold; margin-top: 15px; display: none;">❌ Incorrect Password!</p>
+            </div>
+
+            <!-- Hidden Content (Revealed after password) -->
+            <div id="dca-locked-content" style="display: none;">
+                <h3>Computer Generations (1st to 5th)</h3>
+                <p>Computers have evolved in stages called "Generations." Each generation used a new, smaller, and faster technology to process data.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>1st Gen (1940s-1950s)</h4>
+                        <p><strong>Technology:</strong> Vacuum Tubes.<br>Huge, room-sized computers that generated massive heat and used a lot of electricity. Example: ENIAC.</p>
+                    </div>
+                    <div class="card">
+                        <h4>2nd Gen (1950s-1960s)</h4>
+                        <p><strong>Technology:</strong> Transistors.<br>Smaller, faster, and more reliable than vacuum tubes. They allowed computers to be used in businesses.</p>
+                    </div>
+                    <div class="card">
+                        <h4>3rd Gen (1960s-1970s)</h4>
+                        <p><strong>Technology:</strong> Integrated Circuits (IC).<br>Miniaturized transistors placed on small silicon chips. Computers became much faster and affordable.</p>
+                    </div>
+                    <div class="card">
+                        <h4>4th Gen (1970s-Present)</h4>
+                        <p><strong>Technology:</strong> Microprocessors.<br>Millions of components packed onto a single chip. This brought us the Personal Computer (PC) and modern laptops.</p>
+                    </div>
+                    <div class="card" style="grid-column: 1 / -1;">
+                        <h4>5th Gen (Present-Future)</h4>
+                        <p><strong>Technology:</strong> Artificial Intelligence (AI) and Quantum Computing.<br>Computers that can learn, understand human language, and make decisions on their own (like voice assistants and self-driving cars).</p>
+                    </div>
+                </div>
+
+                <h3>The Booting Process</h3>
+                <p><strong>Booting</strong> is the process of turning on the computer. It tells the hardware to wake up and loads the Operating System (like Windows) into the RAM so you can begin working.</p>
+                <div class="grid-2">
+                    <div class="card">
+                        <h4>1. Cold Booting</h4>
+                        <p>When you press the main power button to turn on a computer that was completely switched off. It takes a little longer because everything starts from zero.</p>
+                    </div>
+                    <div class="card">
+                        <h4>2. Warm Booting</h4>
+                        <p>When you "Restart" a computer that is already running (using <code>Ctrl + Alt + Delete</code> or the restart menu). It is much faster and usually done to fix a frozen program or apply updates.</p>
+                    </div>
+                </div>
+
+                <h3>Computer vs Mobile</h3>
+                <p>While modern smartphones are technically tiny computers, there are significant differences in how they are built and used:</p>
+                <table>
+                    <tr><th>Feature</th><th>Computer / Laptop</th><th>Mobile Smartphone</th></tr>
+                    <tr><td><strong>Input</strong></td><td>Physical Keyboard and Mouse.</td><td>Touchscreen and Voice Commands.</td></tr>
+                    <tr><td><strong>OS</strong></td><td>Windows, Linux, or macOS.</td><td>Android or Apple iOS.</td></tr>
+                    <tr><td><strong>Power</strong></td><td>High processing power for heavy tasks (video editing, huge data).</td><td>Optimized for battery life and quick communication.</td></tr>
+                    <tr><td><strong>Portability</strong></td><td>Desk-bound or requires a carrying bag.</td><td>Lightweight and fits in your pocket.</td></tr>
+                </table>
+            </div>
+        </section>
+
     </div>
 
     <footer class="no-print" style="text-align: center; padding: 30px; background: var(--primary); color: white; margin-top: 50px; border-top: 5px solid var(--accent);">
@@ -656,7 +733,7 @@
     </footer>
 </div>
 
-<!-- Drag to Scroll & Menu Toggle JavaScript -->
+<!-- Drag to Scroll, Menu Toggle & DCA Password Logic -->
 <script>
     document.addEventListener('DOMContentLoaded', () => {
         // --- Menu Logic ---
@@ -678,7 +755,6 @@
         closeBtn.addEventListener('click', toggleMenu);
         overlay.addEventListener('click', toggleMenu);
 
-        // Auto close menu on mobile when a link is clicked
         navLinks.forEach(link => {
             link.addEventListener('click', () => {
                 if (window.innerWidth < 1024) {
@@ -687,7 +763,6 @@
             });
         });
 
-        // Ensure sidebar is open on large screens by default
         if (window.innerWidth >= 1024) {
             sidebar.classList.add('open');
         }
@@ -697,7 +772,6 @@
         let startY;
         let scrollTop;
 
-        // Prevent native browser image drag
         window.addEventListener('dragstart', (e) => {
             if (e.target.tagName.toLowerCase() === 'img') {
                 e.preventDefault();
@@ -707,8 +781,8 @@
         window.addEventListener('mousedown', (e) => {
             const targetTag = e.target.tagName.toLowerCase();
             
-            // Ignore drags on links, buttons, code blocks, inside the sidebar, or on no-print elements (except images)
-            if(['a', 'button', 'code'].includes(targetTag) || e.target.closest('#sidebar') || (e.target.closest('.no-print') && targetTag !== 'img')) {
+            // Ignore drags on interactive elements
+            if(['a', 'button', 'code', 'input'].includes(targetTag) || e.target.closest('#sidebar') || e.target.closest('#dca-lock-screen') || (e.target.closest('.no-print') && targetTag !== 'img')) {
                 return;
             }
             
@@ -728,6 +802,25 @@
             window.scrollTo(0, scrollTop - walk);
         });
     });
+
+    // --- DCA Locked Module Logic ---
+    function checkDcaPassword() {
+        const input = document.getElementById('dcaPass').value;
+        // Check for DCA password exactly
+        if (input === "DCA") {
+            // Hide lock screen, show content
+            document.getElementById('dca-lock-screen').style.display = 'none';
+            document.getElementById('dca-locked-content').style.display = 'block';
+            
+            // Update sidebar icon
+            const navLink = document.getElementById('dca-nav-link');
+            if(navLink) {
+                navLink.innerHTML = navLink.innerHTML.replace('🔒', '📖');
+            }
+        } else {
+            document.getElementById('dca-wrong-pass').style.display = 'block';
+        }
+    }
 </script>
 
 </body>
