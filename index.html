@@ -804,23 +804,86 @@
     });
 
     // --- DCA Locked Module Logic ---
+    function unlockDcaSection() {
+        const lockEl = document.getElementById('dca-lock-screen');
+        const contentEl = document.getElementById('dca-locked-content');
+        if (lockEl) lockEl.style.display = 'none';
+        if (contentEl) contentEl.style.display = 'block';
+        const navLink = document.getElementById('dca-nav-link');
+        if (navLink) navLink.innerHTML = navLink.innerHTML.replace('🔒', '📖');
+    }
+
     function checkDcaPassword() {
-        const input = document.getElementById('dcaPass').value;
-        // Check for DCA password exactly
+        const input = document.getElementById('dcaPass').value.trim().toUpperCase();
         if (input === "DCA") {
-            // Hide lock screen, show content
-            document.getElementById('dca-lock-screen').style.display = 'none';
-            document.getElementById('dca-locked-content').style.display = 'block';
-            
-            // Update sidebar icon
-            const navLink = document.getElementById('dca-nav-link');
-            if(navLink) {
-                navLink.innerHTML = navLink.innerHTML.replace('🔒', '📖');
-            }
+            unlockDcaSection();
         } else {
             document.getElementById('dca-wrong-pass').style.display = 'block';
         }
     }
+
+    // 📱 MOBILE APP CHAPTER ISOLATION & OFFLINE PDF BRIDGE
+    (function() {
+        const isApp = window.isExcellentMobileApp || window.location.hash.includes('admin') || window.location.search.includes('chapter=');
+        if (isApp) {
+            unlockDcaSection();
+            const menuBtn = document.getElementById('menu-btn');
+            const sidebarEl = document.getElementById('sidebar');
+            const printBtn = document.querySelector('.print-btn');
+            if (menuBtn) menuBtn.style.display = 'none';
+            if (sidebarEl) { sidebarEl.classList.remove('open'); sidebarEl.style.display = 'none'; }
+            if (printBtn) printBtn.style.display = 'none';
+        }
+
+        const sections = Array.from(document.querySelectorAll('.container > section'));
+
+        window.loadContent = function(index) {
+            if (index < 0 || index >= sections.length) return;
+            unlockDcaSection();
+            const menuBtn = document.getElementById('menu-btn');
+            const sidebarEl = document.getElementById('sidebar');
+            const printBtn = document.querySelector('.print-btn');
+            const headerEl = document.querySelector('#main-content > header');
+            if (menuBtn) menuBtn.style.display = 'none';
+            if (sidebarEl) { sidebarEl.classList.remove('open'); sidebarEl.style.display = 'none'; }
+            if (printBtn) printBtn.style.display = 'none';
+            if (headerEl) headerEl.style.display = 'none';
+
+            sections.forEach((sec, i) => {
+                sec.style.display = (i === index) ? 'block' : 'none';
+            });
+            window.scrollTo(0, 0);
+        };
+
+        window.getCourseData = function() {
+            return sections.map((sec, idx) => {
+                const h2 = sec.querySelector('h2');
+                const title = h2 ? h2.innerText.trim() : `Chapter ${idx + 1}`;
+                const img = sec.querySelector('img');
+                const clone = sec.cloneNode(true);
+                const cloneH2 = clone.querySelector('h2');
+                if (cloneH2) cloneH2.remove();
+                const lockBox = clone.querySelector('#dca-lock-screen');
+                if (lockBox) lockBox.remove();
+                return {
+                    id: sec.id || `chapter${idx + 1}`,
+                    title: title,
+                    topics: [{
+                        heading: title,
+                        text: clone.innerText.trim(),
+                        shortcut: '',
+                        imgSrc: img ? (img.getAttribute('src') || '') : ''
+                    }]
+                };
+            });
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.has('chapter')) {
+            const chIdx = parseInt(urlParams.get('chapter'), 10);
+            if (!isNaN(chIdx)) window.loadContent(chIdx);
+        }
+    })();
 </script>
 
 </body>
