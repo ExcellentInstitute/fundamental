@@ -288,6 +288,45 @@
             }
             a { text-decoration: none; color: black; }
         }
+
+        /* --- Dark Mode Theme --- */
+        body.dark-mode {
+            --primary: #f8fafc;
+            --secondary: #e2e8f0;
+            --accent: #60a5fa;
+            --highlight: #fbbf24;
+            --light: #0f172a;
+            --dark: #cbd5e1;
+            --border: #334155;
+            --bg: #0f172a;
+        }
+        body.dark-mode header { background: linear-gradient(135deg, #020617, #1e293b); }
+        body.dark-mode #sidebar,
+        body.dark-mode section { background: #1e293b; border: 1px solid #334155; }
+        body.dark-mode #sidebar a { background: #0f172a; color: #e2e8f0; }
+        body.dark-mode #sidebar a:hover { background: rgba(59, 130, 246, 0.22); color: #93c5fd; }
+        body.dark-mode #dca-nav-link { background: rgba(245, 158, 11, 0.16) !important; color: #fde68a !important; }
+        body.dark-mode .card { background: #0f172a; border-color: #334155; }
+        body.dark-mode th { background-color: #0f172a; color: #f8fafc; }
+        body.dark-mode tr:nth-child(even) { background-color: rgba(15, 23, 42, 0.55); }
+        body.dark-mode .highlight-box { background: rgba(245, 158, 11, 0.14); color: #fef3c7; }
+        body.dark-mode .odia-text { color: #fbbf24; }
+        body.dark-mode code { background: #0f172a; color: #fca5a5; }
+        body.dark-mode #dcaPass { background: #0f172a; color: #f8fafc; }
+        body.dark-mode footer { background: #020617 !important; }
+
+        .floating-theme-btn {
+            position: fixed; top: 18px; right: 18px; z-index: 1002;
+            width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--border);
+            background: #ffffff; color: #0f172a; font-size: 1.08rem;
+            cursor: pointer; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+            display: inline-flex; align-items: center; justify-content: center;
+        }
+        body.dark-mode .floating-theme-btn { background: #1e293b; color: #f8fafc; border-color: #475569; }
+        body.mobile-chapter-mode .container { width: 96%; margin: 14px auto 115px auto; }
+        body.mobile-chapter-mode section { padding: 22px 16px; }
+        body.mobile-chapter-mode section h2 { padding-right: 46px; font-size: 1.5rem; }
+        body.mobile-chapter-mode footer { display: none !important; }
     </style>
 </head>
 <body>
@@ -297,6 +336,9 @@
 
 <!-- Menu Toggle Button -->
 <button id="menu-btn" class="no-print">☰ Menu</button>
+
+<!-- Dark / Light Mode Toggle Button -->
+<button id="floating-theme-btn" class="floating-theme-btn no-print" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode" aria-label="Toggle Dark / Light Mode">🌙</button>
 
 <!-- Mobile Overlay -->
 <div id="overlay" class="no-print"></div>
@@ -822,10 +864,32 @@
         }
     }
 
+    function syncThemeButtons() {
+        const icon = document.body.classList.contains('dark-mode') ? '☀️' : '🌙';
+        const flt = document.getElementById('floating-theme-btn');
+        if (flt) flt.textContent = icon;
+    }
+    function applySavedTheme() {
+        try {
+            if (localStorage.getItem('excellent_theme') === 'dark') {
+                document.body.classList.add('dark-mode');
+            }
+        } catch (e) {}
+        syncThemeButtons();
+    }
+    function toggleDarkMode() {
+        const isDark = document.body.classList.toggle('dark-mode');
+        try { localStorage.setItem('excellent_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        syncThemeButtons();
+    }
+    window.toggleDarkMode = toggleDarkMode;
+    applySavedTheme();
+
     // 📱 MOBILE APP CHAPTER ISOLATION & OFFLINE PDF BRIDGE
     (function() {
         const isApp = window.isExcellentMobileApp || window.location.hash.includes('admin') || window.location.search.includes('chapter=');
         if (isApp) {
+            document.body.classList.add('mobile-chapter-mode');
             unlockDcaSection();
             const menuBtn = document.getElementById('menu-btn');
             const sidebarEl = document.getElementById('sidebar');
